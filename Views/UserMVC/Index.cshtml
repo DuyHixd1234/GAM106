@@ -1,0 +1,43 @@
+@model IEnumerable<WebApplication1.Models.User>
+
+@{
+    ViewData["Title"] = "User List";
+}
+
+<h2>User List</h2>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Add New User</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Region</th>
+            <th>Role</th>
+            <th>IsDeleted</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.userId</td>
+                <td>@user.username</td>
+                <td>@user.Email</td>
+                <td>@user.Region?.Name</td>
+                <td>@user.Role?.Name</td>
+                <td>@user.IsDeleted</td>
+
+                <td>
+                    <a class="btn btn-warning" asp-action="Edit" asp-route-id="@user.userId">Edit</a>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@user.userId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

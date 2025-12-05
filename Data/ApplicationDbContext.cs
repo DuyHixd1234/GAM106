@@ -1,64 +1,69 @@
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Models;
 
-namespace WebApplication1.Data;
-
-public class ApplicationDbContext : DbContext
+namespace WebApplication1.Data
 {
-    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-        : base(options)
+    public class ApplicationDbContext : DbContext
     {
-    }
-
-    public DbSet<User> Users { get; set; }
-
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-        base.OnModelCreating(modelBuilder);
-
-        modelBuilder.Entity<Region>(entity =>
+        public ApplicationDbContext(
+            DbContextOptions<ApplicationDbContext> options
+        ) : base(options)
         {
-            entity.HasKey(e => e.regionId);
-            entity.Property(e => e.Name).IsRequired();
-        });
-        modelBuilder.Entity<Role>(entity =>
+        }
+
+        public DbSet<User> Users { get; set; } = null!;
+        public DbSet<Role> Roles { get; set; } = null!;
+        public DbSet<Region> Regions { get; set; } = null!;
+        public DbSet<GameLevel> GameLevels { get; set; } = null!;
+        public DbSet<Question> Questions { get; set; } = null!;
+        public DbSet<LevelResult> LevelResults { get; set; } = null!;
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            entity.HasKey(e => e.roleId);
-            entity.Property(e => e.Name).IsRequired();
-        });
-        // Optional: Configure your entity here
-        modelBuilder.Entity<User>(entity =>
-        {
-            entity.HasKey(e => e.userId);
-            entity.Property(e => e.username).IsRequired();
-            entity.Property(e => e.linkAvatar);
-            entity.Property(e => e.otp);
+            base.OnModelCreating(modelBuilder);
 
-            entity.HasOne(e => e.region)
-                  .WithMany(r => r.Users)
-                  .HasForeignKey("regionId")
-                  .IsRequired();
+            modelBuilder.Entity<Region>().ToTable("Regions");
+            modelBuilder.Entity<Role>().ToTable("Roles");
 
-            entity.HasOne(e => e.role)
-                  .WithMany(r => r.Users)
-                  .HasForeignKey("roleId")
-                  .IsRequired();
-        });
-        
+            // Seed Region
+            modelBuilder.Entity<Region>().HasData(
+                new Region { regionId = 1, Name = "Region1" },
+                new Region { regionId = 2, Name = "Region2" }
+            );
 
+            // Seed Role
+            modelBuilder.Entity<Role>().HasData(
+                new Role { roleId = 1, Name = "Admin" },
+                new Role { roleId = 2, Name = "User" }
+            );
 
-        // Optional: Seed some data
-        modelBuilder.Entity<Region>().HasData(
-            new Region(1, "Region1"),
-            new Region(2, "Region2")
-        );
-        modelBuilder.Entity<Role>().HasData(
-            new Role(1, "Admin"),
-            new Role(2, "User")
-        );
-        modelBuilder.Entity<User>().HasData(
-            new { userId = 1, username = "user1", linkAvatar = "avatar1.png", otp = 123456, regionId = 1, roleId = 1 },
-            new { userId = 2, username = "user2", linkAvatar = "avatar2.png", otp = 654321, regionId = 2, roleId = 2 }
-        );
+            // Seed User test
+            modelBuilder.Entity<User>().HasData(
+                new User
+                {
+                    userId = 1,
+                    username = "user1",
+                    Email = "user1@mail.com",
+                    Password = "123456",
+                    regionId = 1,
+                    linkAvatar = "avatar1.png",
+                    roleId = 1,
+                    IsDeleted = false,
+                    otp = 0
+                },
+                new User
+                {
+                    userId = 2,
+                    username = "user2",
+                    Email = "user2@mail.com",
+                    Password = "123456",
+                    regionId = 2,
+                    linkAvatar = "avatar2.png",
+                    roleId = 2,
+                    IsDeleted = false,
+                    otp = 0
+                }
+            );
+        }
     }
 }

@@ -1,0 +1,52 @@
+@model WebApplication1.Models.User
+
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<h2>Create New User</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Username</label>
+        <input asp-for="username" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Region</label>
+        <select asp-for="regionId" class="form-control">
+            @foreach (var region in ViewBag.Regions)
+            {
+                <option value="@region.regionId">@region.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Role</label>
+        <select asp-for="roleId" class="form-control">
+            @foreach (var role in ViewBag.Roles)
+            {
+                <option value="@role.roleId">@role.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Is Deleted?</label>
+        <input asp-for="IsDeleted" type="checkbox" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Cancel</a>
+</form>

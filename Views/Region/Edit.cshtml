@@ -1,0 +1,14 @@
+@model WebApplication1.Models.Region
+
+<h2>Edit Region</h2>
+
+<form method="post">
+    <input type="hidden" name="RegionId" value="@Model.regionId" />
+
+    <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="Name" value="@Model.Name" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Update</button>
+</form>

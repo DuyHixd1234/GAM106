@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 
 [Route("api/[controller]")]
 [ApiController]
-
 public class UserController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
@@ -23,8 +22,8 @@ public class UserController : ControllerBase
     public async Task<ActionResult<IEnumerable<User>>> GetUsers()
     {
         return await _context.Users
-            .Include(u => u.role)
-            .Include(u => u.region)
+            .Include(u => u.Role)
+            .Include(u => u.Region)
             .ToListAsync();
     }
 
@@ -32,7 +31,10 @@ public class UserController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<User>> GetUser(int id)
     {
-        var user = await _context.Users.Include(u => u.role).Include(u => u.region).FirstOrDefaultAsync(u => u.userId == id);
+        var user = await _context.Users
+            .Include(u => u.Role)
+            .Include(u => u.Region)
+            .FirstOrDefaultAsync(u => u.userId == id);
 
         if (user == null)
         {
@@ -50,8 +52,9 @@ public class UserController : ControllerBase
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetUser", new { id = user.userId}, user);
+        return CreatedAtAction("GetUser", new { id = user.userId }, user);
     }
+
     [HttpPut("{id}")]
     public async Task<IActionResult> PutUser(int id, User user)
     {

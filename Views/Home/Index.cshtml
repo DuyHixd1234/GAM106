@@ -17,7 +17,8 @@
                 <th>ID</th>
                 <th>Username</th>
                 <th>Email</th>
-                <th>OTP</th>
+                <th>Region</th>
+                <th>Role</th>   <!-- THÊM CỘT ROLE -->
             </tr>
         </thead>
         <tbody>
@@ -26,8 +27,9 @@
                 <tr>
                     <td>@user.userId</td>
                     <td>@user.username</td>
-                    <td>@user.linkAvatar</td>
-                    <td>@user.otp</td>
+                    <td>@user.Email</td>                        <!-- SỬA linkAvatar → Email -->
+                    <td>@user.Region?.Name</td>                 <!-- SỬA otp → Region Name -->
+                    <td>@user.Role?.Name</td>                   <!-- HIỂN THỊ ROLE -->
                 </tr>
             }
         </tbody>
